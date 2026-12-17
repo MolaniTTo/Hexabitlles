@@ -53,8 +53,59 @@
       };
     })();
     </script>
+    <style>
+    /* Hexabitlles: botó per instal·lar l'app */
+    #hx-install { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1000;
+      display: flex; align-items: center; gap: 4px; font: 700 13px/1 system-ui, -apple-system, sans-serif; }
+    #hx-install[hidden], #hx-ios[hidden] { display: none; }
+    #hx-install-btn { border: 3px solid #9e4f2b; background: #e8b52e; color: #3a2418; border-radius: 999px; padding: 9px 13px;
+      box-shadow: 0 3px 0 #9e4f2b; cursor: pointer; font: inherit; white-space: nowrap; }
+    #hx-install-x { border: 0; background: #3a2418cc; color: #fff; width: 30px; height: 30px; border-radius: 50%; font: 700 18px/1 system-ui; cursor: pointer; }
+    #hx-ios { position: fixed; inset: 0; z-index: 1001; background: #0008; display: grid; place-items: center; padding: 20px; }
+    #hx-ios .box { background: #fff3da; color: #3a2418; border: 4px solid #c56a3d; border-radius: 18px; padding: 20px 22px; max-width: 340px;
+      font: 500 16px/1.45 system-ui, -apple-system, sans-serif; }
+    #hx-ios h2 { margin: 0 0 10px; font-size: 20px; color: #c56a3d; }
+    #hx-ios ol { margin: 0 0 14px; padding-left: 20px; }
+    #hx-ios button { border: 3px solid #9e4f2b; background: #e8b52e; color: #3a2418; border-radius: 12px; padding: 8px 18px; font: 700 16px system-ui; }
+    </style>
+    <script>
+    // Hexabitlles: a Android/ordinador surt un botó que instal·la l'app directament;
+    // a l'iPhone/iPad (no hi ha manera automàtica) el botó explica com fer-ho.
+    (function () {
+      var standalone = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone;
+      if (standalone) return;
+      var KEY = 'hexabitlles_install_dismissed';
+      try { var t = +localStorage.getItem(KEY); if (t && Date.now() - t < 3 * 864e5) return; } catch (e) {}
+      var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var deferred = null;
+      function el(id) { return document.getElementById(id); }
+      function show() { var b = el('hx-install'); if (b) b.hidden = false; }
+      function hide(remember) {
+        var b = el('hx-install'); if (b) b.hidden = true;
+        if (remember) try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      }
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; show(); });
+      window.addEventListener('appinstalled', function () { hide(true); });
+      window.addEventListener('DOMContentLoaded', function () {
+        el('hx-install-btn').onclick = function () {
+          if (deferred) { deferred.prompt(); deferred.userChoice.then(function (c) { if (c.outcome === 'accepted') hide(true); deferred = null; }); }
+          else if (ios) el('hx-ios').hidden = false;
+        };
+        el('hx-install-x').onclick = function () { hide(true); };
+        el('hx-ios-ok').onclick = function () { el('hx-ios').hidden = true; };
+        if (ios) setTimeout(show, 3000);
+      });
+    })();
+    </script>
 </head>
   <body>
+    <div id="hx-install" hidden><button id="hx-install-btn">Instal·la l'app</button><button id="hx-install-x" aria-label="Tancar">×</button></div>
+    <div id="hx-ios" hidden><div class="box"><h2>Instal·la Hexabitlles</h2><ol>
+      <li>Toca el botó <b>Compartir</b> de Safari (el quadrat amb la fletxa cap amunt).</li>
+      <li>Tria <b>Afegir a la pantalla d'inici</b>.</li>
+      <li>Deixa activat <b>Obrir com a app web</b> i toca <b>Afegir</b>.</li>
+    </ol><button id="hx-ios-ok">D'acord</button></div></div>
+
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
