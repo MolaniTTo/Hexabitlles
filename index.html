@@ -9,7 +9,7 @@
       <script>
     // Hexabitlles: els fitxers grans van comprimits (gzip) i partits; aquí es baixen, s'ajunten i es descomprimeixen.
     (function () {
-      var parts = {"a2705c8d24674344308058801c69672a.data":{"n":14,"h":"f4cfda0811"},"fc9cdc60da56cdc07d69dfeb6a1667a3.wasm":{"n":4,"h":"b26d70b6d0"}};
+      var parts = {"32add89e6513c45c93dc92b72abf0b1f.wasm":{"n":4,"h":"49284ee8c3"},"3c1a235418d0f0a8402ce156a01a0c02.data":{"n":14,"h":"bce69244ab"}};
       var realFetch = window.fetch.bind(window);
       window.fetch = function (input, init) {
         var url = typeof input === 'string' ? input : (input && input.url) || '';
@@ -168,12 +168,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/92e10778781abfefe177bff89dc2a123.loader.js";
+      var loaderUrl = buildUrl + "/eb8ebcbfbb1a8a9dc49b162a62e80497.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/a2705c8d24674344308058801c69672a.data",
+        dataUrl: buildUrl + "/3c1a235418d0f0a8402ce156a01a0c02.data",
         frameworkUrl: buildUrl + "/2c0153ff7a6e7ab059efc5ed7b472f04.framework.js",
-        codeUrl: buildUrl + "/fc9cdc60da56cdc07d69dfeb6a1667a3.wasm",
+        codeUrl: buildUrl + "/32add89e6513c45c93dc92b72abf0b1f.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Hexabitlles",
