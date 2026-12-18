@@ -21,6 +21,7 @@
           return r.arrayBuffer();
         }));
         return Promise.all(list).then(function (bufs) {
+          bufs[0] = bufs[0].slice(4); // capçalera 'HXB0' (perquè itch.io no detecti el gzip i el toqui)
           return new Response(new Blob(bufs).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
         }).then(function (buf) {
           return new Response(buf, { status: 200, headers: {
