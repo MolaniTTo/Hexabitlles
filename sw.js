@@ -1,4 +1,4 @@
-const CACHE = 'hexabitlles-20261218101248';
+const CACHE = 'hexabitlles-20261218102853';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('hexabitlles-') && k !== CACHE).map(k => caches.delete(k))))

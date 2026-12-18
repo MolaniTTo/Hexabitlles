@@ -9,14 +9,15 @@
       <script>
     // Hexabitlles: els fitxers grans van comprimits (gzip) i partits; aquí es baixen, s'ajunten i es descomprimeixen.
     (function () {
-      var parts = {"a2705c8d24674344308058801c69672a.data":14,"fc9cdc60da56cdc07d69dfeb6a1667a3.wasm":4};
+      var parts = {"a2705c8d24674344308058801c69672a.data":{"n":14,"h":"f4cfda0811"},"fc9cdc60da56cdc07d69dfeb6a1667a3.wasm":{"n":4,"h":"b26d70b6d0"}};
       var realFetch = window.fetch.bind(window);
       window.fetch = function (input, init) {
         var url = typeof input === 'string' ? input : (input && input.url) || '';
         var base = String(url).split('?')[0], name = base.split('/').pop();
-        if (!parts[name]) return realFetch(input, init);
+        var p = parts[name];
+        if (!p) return realFetch(input, init);
         var list = [];
-        for (var i = 0; i < parts[name]; i++) list.push(realFetch(base + '.gz.part' + i).then(function (r) {
+        for (var i = 0; i < p.n; i++) list.push(realFetch(base + '.' + p.h + '.part' + i).then(function (r) {
           if (!r.ok) throw new Error('No es pot baixar ' + r.url);
           return r.arrayBuffer();
         }));
