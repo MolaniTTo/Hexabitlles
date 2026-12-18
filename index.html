@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Hexabitlles</title>
+    <title>Hexabitlles · trencaclosques de bitlles catalanes</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico?v=2">
     <link rel="stylesheet" href="TemplateData/style.css">
       <script>
     // Hexabitlles: els fitxers grans van comprimits (gzip) i partits; aquí es baixen, s'ajunten i es descomprimeixen.
     (function () {
-      var parts = {"cc5eb32bc8b8bf3aa6e084dbe637a360.data":14,"fc9cdc60da56cdc07d69dfeb6a1667a3.wasm":4};
+      var parts = {"a2705c8d24674344308058801c69672a.data":14,"fc9cdc60da56cdc07d69dfeb6a1667a3.wasm":4};
       var realFetch = window.fetch.bind(window);
       window.fetch = function (input, init) {
         var url = typeof input === 'string' ? input : (input && input.url) || '';
@@ -51,6 +51,7 @@
     (function () {
       var standalone = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone;
       if (standalone) return;
+      try { if (window.top !== window.self) return; } catch (e) { return; } // dins d'itch.io (iframe): sense botó
       var KEY = 'hexabitlles_install_dismissed';
       try { var t = +localStorage.getItem(KEY); if (t && Date.now() - t < 3 * 864e5) return; } catch (e) {}
       var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -84,6 +85,22 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+    <link rel="canonical" href="https://molanitto.github.io/Hexabitlles/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://molanitto.github.io/Hexabitlles/">
+    <meta property="og:title" content="Hexabitlles · trencaclosques de bitlles catalanes">
+    <meta property="og:description" content="Fes lliscar les peces, tomba les bitlles i resol 24 nivells amb gegants, castellers i carretilles. Finalista Joc de l'Any, Premis Ludi 2026. Gratis al navegador i al mòbil.">
+    <meta property="og:image" content="https://molanitto.github.io/Hexabitlles/icon-512.png?v=2">
+    <meta property="og:locale" content="ca_ES">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"VideoGame","name":"Hexabitlles","url":"https://molanitto.github.io/Hexabitlles/",
+     "image":"https://molanitto.github.io/Hexabitlles/icon-512.png","inLanguage":"ca","genre":["Puzzle","Trencaclosques"],
+     "gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game",
+     "author":{"@type":"Person","name":"Arnau Molano Rimbau"},
+     "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+     "description":"Trencaclosques de bitlles catalanes amb gegants, castellers i carretilles. Finalista Joc de l'Any als Premis Ludi 2026."}
+    </script>
     <style>
     /* Hexabitlles: el joc omple tota la pantalla, sense la barra inferior de Unity */
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #8fc3c4; }
@@ -92,10 +109,12 @@
     #unity-footer, #unity-warning { display: none !important; }
     </style>
     <script>
-    if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    var hxTop = true; try { hxTop = window.top === window.self; } catch (e) { hxTop = false; }
+    if (hxTop && 'serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
     </script>
 </head>
   <body>
+    <noscript><h1>Hexabitlles</h1><p>Trencaclosques de bitlles catalanes: fes lliscar les peces, tomba les bitlles i resol 24 nivells amb gegants, castellers i carretilles. Finalista Joc de l'Any als Premis Ludi 2026. Per jugar cal activar JavaScript.</p></noscript>
     <div id="hx-install" hidden><button id="hx-install-btn">Instal·la l'app</button><button id="hx-install-x" aria-label="Tancar">×</button></div>
     <div id="hx-ios" hidden><div class="box"><h2>Instal·la Hexabitlles</h2><ol>
       <li>Toca el botó <b>Compartir</b> de Safari (el quadrat amb la fletxa cap amunt).</li>
@@ -150,7 +169,7 @@
       var loaderUrl = buildUrl + "/92e10778781abfefe177bff89dc2a123.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/cc5eb32bc8b8bf3aa6e084dbe637a360.data",
+        dataUrl: buildUrl + "/a2705c8d24674344308058801c69672a.data",
         frameworkUrl: buildUrl + "/2c0153ff7a6e7ab059efc5ed7b472f04.framework.js",
         codeUrl: buildUrl + "/fc9cdc60da56cdc07d69dfeb6a1667a3.wasm",
         streamingAssetsUrl: "StreamingAssets",

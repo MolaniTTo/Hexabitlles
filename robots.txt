@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://molanitto.github.io/Hexabitlles/sitemap.xml
